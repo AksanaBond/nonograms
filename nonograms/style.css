@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  background-image: url(assets/pngwing.com\ \(2\).png);
+  background-repeat: no-repeat;
+  background-position: right;
+  background-size: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+}
+.header {
+  margin: 0 auto;
+  width: 200px;
+  font-family: "Playwrite IN", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+.footer {
+  margin-bottom: 0;
+  height: 40px;
+  font-family: "Playwrite IN", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  text-align: center;
+}
+.grid {
+  width: 308px;
+  height: 308px;
+  display: flex;
+  flex-wrap: wrap;
+  border: 3px solid;
+  justify-content: start;
+  margin: 0 auto;
+}
+.game-field {
+  width: 242px;
+  height: 242px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  display: flex;
+  flex-wrap: wrap;
+  gap:0;
+}
+.between-clues {
+  width: 60px;
+  height: 60px;
+  background-color: rgb(231, 235, 231);;
+}
+.top-clues {
+  width: 242px;
+  height: 60px;
+  border-left: 3px solid;
+  background-color: rgb(231, 235, 231);
+  display: flex;
+  gap:0;
+}
+.left-clues {
+  width: 60px;
+  border-top: 2px solid;
+  background-color: rgb(231, 235, 231);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cell {
+  width: 48px;
+  height: 48px;
+  border: 1px solid;
+}
+.top-clues__column {
+    border-right: 1px solid;
+    border-left: 1px solid;
+    width: 48px;
+    height: 60px;
+}
+.left-clues__row {
+    border-bottom: 1px solid;
+    border-top: 1px solid;
+    width: 60px;
+    height: 48px;
+}
+.buttons {
+    display: flex;
+    gap: 1%;
+    justify-content: center;
+    padding-top: 7px;
+}
+.button {
+    height: 40px;
+    background-color: rgb(155, 152, 152);
+    border-radius: 3px;
+}
+.duration {
+    padding: 20px;
+    margin: 0 auto;
+    width: 50px;
+}
+.templates {
+    padding-top: 20px;
+    padding-left: 30px;
+}
+.levels {
+    display: flex;
+    gap: 20px;
+    padding-left: 40px;
+    padding-top: 30px;
+}
+.button-template {
+    background-color: rgb(180, 216, 248);
+    border-radius: 4px;
+}
