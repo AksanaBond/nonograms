@@ -1,48 +1,59 @@
 //
 const easyLevelObject = {
-    fan: [
-      [0, 1, 0, 0, 0],
-      [0, 1, 0, 1, 1],
-      [0, 0, 1, 0, 0],
-      [1, 1, 0, 1, 0],
-      [0, 0, 0, 1, 0],
-    ],
-    dinosaur: [
-      [0, 0, 0, 1, 1],
-      [0, 0, 0, 1, 0],
-      [0, 1, 1, 1, 0],
-      [0, 1, 1, 1, 0],
-      [1, 1, 0, 1, 0],
-    ],
-    chicken: [
-      [0, 1, 0, 0, 0],
-      [1, 1, 0, 1, 1],
-      [0, 1, 1, 1, 0],
-      [0, 1, 1, 1, 0],
-      [0, 0, 1, 0, 0],
-    ],
-    camel: [
-      [0, 1, 0, 0, 0],
-      [1, 1, 1, 0, 1],
-      [1, 1, 1, 1, 0],
-      [1, 0, 1, 0, 0],
-      [1, 0, 1, 0, 0],
-    ],
-    heart: [
-      [0, 1, 0, 1, 0],
-      [1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1],
-      [0, 1, 1, 1, 0],
-      [0, 0, 1, 0, 0],
-    ],
-  };
-  //
+  fan: [
+    [0, 1, 0, 0, 0],
+    [0, 1, 0, 1, 1],
+    [0, 0, 1, 0, 0],
+    [1, 1, 0, 1, 0],
+    [0, 0, 0, 1, 0],
+  ],
+  dinosaur: [
+    [0, 0, 0, 1, 1],
+    [0, 0, 0, 1, 0],
+    [0, 1, 1, 1, 0],
+    [0, 1, 1, 1, 0],
+    [1, 1, 0, 1, 0],
+  ],
+  chicken: [
+    [0, 1, 0, 0, 0],
+    [1, 1, 0, 1, 1],
+    [0, 1, 1, 1, 0],
+    [0, 1, 1, 1, 0],
+    [0, 0, 1, 0, 0],
+  ],
+  camel: [
+    [0, 1, 0, 0, 0],
+    [1, 1, 1, 0, 1],
+    [1, 1, 1, 1, 0],
+    [1, 0, 1, 0, 0],
+    [1, 0, 1, 0, 0],
+  ],
+  heart: [
+    [0, 1, 0, 1, 0],
+    [1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 0],
+    [0, 0, 1, 0, 0],
+  ],
+};
+//
 // create Html
 const main = document.createElement("main");
 
 const heading = document.createElement("h1");
 heading.textContent = "Nonograms";
 heading.classList.add("header");
+
+const audioClick = document.createElement('audio');
+audioClick.setAttribute('src', 'assets/cursor-click.mp3');
+const audioCross = document.createElement('audio');
+audioCross.setAttribute('src', 'assets/cross.mp3');
+const audioCongratulation = document.createElement('audio');
+audioCongratulation.setAttribute('src', 'assets/congratulation.mp3');
+const audioCancel = document.createElement('audio');
+audioCancel.setAttribute('src', 'assets/cancel.mp3');
+
+
 
 const buttons = document.createElement("div");
 buttons.classList.add("buttons");
@@ -58,7 +69,6 @@ buttonReset.classList.add("button");
 buttonReset.classList.add("button-reset");
 
 const buttonSound = document.createElement("button");
-buttonSound.textContent = "Sound";
 buttonSound.classList.add("button");
 buttonSound.classList.add("button-sound");
 
@@ -80,6 +90,9 @@ buttonEasy.classList.add("button");
 buttonEasy.classList.add("button-easy");
 buttonEasy.textContent = "5x5";
 // template buttons
+const buttonTemplates = document.createElement("div");
+buttonTemplates.classList.add("templates");
+
 const buttonTemplate1 = document.createElement("button");
 buttonTemplate1.classList.add("button-template");
 buttonTemplate1.textContent = "fan";
@@ -127,6 +140,10 @@ yearFooter.textContent = "2025";
 document.body.prepend(footer);
 document.body.prepend(main);
 main.append(heading);
+main.append(audioClick);
+main.append(audioCross);
+main.append(audioCancel);
+main.append(audioCongratulation);
 main.append(buttons);
 buttons.append(buttonStart);
 buttons.append(buttonReset);
@@ -135,11 +152,12 @@ buttons.append(buttonSave);
 buttons.append(buttonContinue);
 main.append(levelsWraper);
 levelsWraper.append(buttonEasy);
-levelsWraper.append(buttonTemplate1);
-levelsWraper.append(buttonTemplate2);
-levelsWraper.append(buttonTemplate3);
-levelsWraper.append(buttonTemplate4);
-levelsWraper.append(buttonTemplate5);
+levelsWraper.append(buttonTemplates);
+buttonTemplates.append(buttonTemplate1);
+buttonTemplates.append(buttonTemplate2);
+buttonTemplates.append(buttonTemplate3);
+buttonTemplates.append(buttonTemplate4);
+buttonTemplates.append(buttonTemplate5);
 
 main.append(time);
 main.append(gridAll);
@@ -189,28 +207,33 @@ function getTopClues(arr) {
   }
   return topClues;
 }
-leftClues = getLeftClues(easyLevelObject['fan']);
-topClues = getTopClues(easyLevelObject['fan']);
+leftClues = getLeftClues(easyLevelObject["fan"]);
+topClues = getTopClues(easyLevelObject["fan"]);
 
-
-function cluesTop() {
+function createcluesTop() {
+  while (gridTopClues.firstChild) {
+    gridTopClues.removeChild(gridTopClues.firstChild);
+  }
   for (let i = 0; i < 5; i++) {
     const Clues = document.createElement("div");
     Clues.classList.add("top-clues__column");
-    Clues.textContent = topClues[i].join('');
+    Clues.textContent = topClues[i].join("");
     gridTopClues.append(Clues);
   }
 }
-cluesTop();
-function cluesLeft() {
+createcluesTop();
+function createcluesLeft() {
+  while (gridLeftClues.firstChild) {
+    gridLeftClues.removeChild(gridLeftClues.firstChild);
+  }
   for (let i = 0; i < 5; i++) {
     const Clues = document.createElement("div");
     Clues.classList.add("left-clues__row");
-    Clues.textContent = leftClues[i].join('  ');
+    Clues.textContent = leftClues[i].join("  ");
     gridLeftClues.append(Clues);
   }
 }
-cluesLeft();
+createcluesLeft();
 gridAll.append(gridLeftClues);
 gridAll.append(gameField);
 footer.append(contactFooter);
@@ -224,4 +247,52 @@ function gameGrid() {
 }
 gameGrid();
 
+// choose templates
+buttonTemplates.addEventListener("click", (event) => {
+  let template = event.target.textContent;
+  leftClues = getLeftClues(easyLevelObject[template]);
+  topClues = getTopClues(easyLevelObject[template]);
+  createcluesLeft();
+  createcluesTop();
+});
 
+//
+let startGame = '';
+let timerInterval = '';
+let interval = '';
+gameField.addEventListener('click', (event) => {
+    if(!startGame) {
+        startGame = new Date();
+        interval = setInterval(updateTimer, 10);
+    }
+
+   playAudio(audioClick);
+    event.target.classList.remove('cross');
+    event.target.classList.toggle('paint')
+})
+gameField.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+    playAudio(audioCross);
+    event.target.classList.remove('paint');
+    event.target.classList.toggle('cross');
+})
+// Timer
+function updateTimer () {
+    let timeNow = new Date();
+    let gameTime = Math.floor((timeNow - startGame)) / 1000;
+    const min = Math.floor(gameTime / 60);
+    const second = Math.floor(gameTime % 60);
+    timerInterval = `${min < 10 ? '0' : ''}${min}:${second < 10 ? '0': ''}${second}`;
+    time.textContent = timerInterval;
+}
+// audio
+function playAudio(audio) {
+    audio.play();
+}
+buttonSound.addEventListener('click',() => {
+    const audioAll = document.querySelectorAll('audio');
+    audioAll.forEach(audio => {
+        audio.muted = !audio.muted;
+    })
+    buttonSound.classList.toggle('muted')
+} )

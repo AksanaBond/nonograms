@@ -5,6 +5,7 @@ body {
   margin: 0;
   height: 100vh;
   background-image: url(assets/pngwing.com\ \(2\).png);
+  background-color: rgb(144, 236, 188);
   background-repeat: no-repeat;
   background-position: right;
   background-size: contain;
@@ -31,11 +32,11 @@ body {
   text-align: center;
 }
 .grid {
-  width: 308px;
-  height: 308px;
+  width: 306px;
+  height: 306px;
   display: flex;
   flex-wrap: wrap;
-  border: 3px solid;
+  border: 2px solid;
   justify-content: start;
   margin: 0 auto;
 }
@@ -115,11 +116,11 @@ body {
 .duration {
     padding: 20px;
     margin: 0 auto;
-    width: 50px;
+    width: 100px;
 }
 .templates {
-    padding-top: 20px;
-    padding-left: 30px;
+    display: flex;
+    gap: 10px;
 }
 .levels {
     display: flex;
@@ -130,4 +131,28 @@ body {
 .button-template {
     background-color: rgb(180, 216, 248);
     border-radius: 4px;
+}
+.paint {
+    background-color: rgb(0, 0, 0);
+}
+.cross {
+    background: url(assets/cross.png);
+    background-size: contain;
+}
+
+.button-sound {
+    background: url(assets/turnon1.png);
+    background-color: rgb(155, 152, 152);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 60px;
+    height: 40px;
+}
+.button-sound.muted {
+    background: url(assets/turnof.png);
+    background-color: rgb(155, 152, 152);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 }
