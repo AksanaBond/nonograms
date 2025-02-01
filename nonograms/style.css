@@ -3,12 +3,13 @@
 }
 body {
   margin: 0;
-  height: 100vh;
-  background-image: url(assets/pngwing.com\ \(2\).png);
-  background-color: rgb(144, 236, 188);
+  height: 100%;
+  position: relative;
+ /* background-image: url(assets/pngwing.com\ \(2\).png);
   background-repeat: no-repeat;
-  background-position: right;
-  background-size: contain;
+  background-position: right; */
+  background: url(assets/background.jpg) no-repeat;
+  background-size: cover;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -112,6 +113,7 @@ body {
     height: 40px;
     background-color: rgb(155, 152, 152);
     border-radius: 3px;
+    box-shadow: 0px 0px 20px rgba(61, 59, 59, 0.5);
 }
 .duration {
     padding: 20px;
@@ -129,7 +131,7 @@ body {
     padding-top: 30px;
 }
 .button-template {
-    background-color: rgb(180, 216, 248);
+    background-color: rgb(151, 240, 224);
     border-radius: 4px;
 }
 .paint {
@@ -155,4 +157,80 @@ body {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+}
+/* modal Win */
+.modal-wrapper {
+  display: none;
+}
+.modal-wrapper.open {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(138, 131, 131, 0.5);
+    position: fixed;
+    top:0;
+}
+.modal {
+  display: none;
+}
+.modal.open {
+  display: block;
+    position: fixed;
+    opacity: 1 !important;
+    top: 30%;
+    width: 400px;
+    height: 200px;
+    border: 2px solid;
+    border-radius: 5px;
+    background: rgb(230, 239, 212);
+    padding: 10px;
+    box-shadow: 0px 0px 30px rgba(255, 255, 255, 0.5);
+
+}
+.modal-title {
+    color: rgb(165, 42, 42);
+    text-align: center;
+}
+.modal-title__text {
+    color: rgb(72, 68, 68);
+    display: block;
+}
+.modalcross {
+  position: relative;
+  width: 25px;
+  height: 25px;
+  border: 1px solid;
+  left: 350px;
+  border-radius: 2px;
+  background-color: transparent;
+  cursor: pointer;
+}
+.modalcross::before,
+.modalcross::after {
+  content: '';
+  position: absolute;
+   top: 50%;
+   left: 50%;
+   width: 100%;
+   height: 2px;
+   background-color: black;
+   transform-origin: center;
+}
+.modalcross::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.modalcross::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+body.open {
+  overflow: hidden;
+}
+.modalcross:active {
+  background: rgb(212, 212, 48);
+}
+.button:active {
+  background-color: rgb(212, 212, 48);;
 }

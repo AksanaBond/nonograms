@@ -44,16 +44,14 @@ const heading = document.createElement("h1");
 heading.textContent = "Nonograms";
 heading.classList.add("header");
 
-const audioClick = document.createElement('audio');
-audioClick.setAttribute('src', 'assets/cursor-click.mp3');
-const audioCross = document.createElement('audio');
-audioCross.setAttribute('src', 'assets/cross.mp3');
-const audioCongratulation = document.createElement('audio');
-audioCongratulation.setAttribute('src', 'assets/congratulation.mp3');
-const audioCancel = document.createElement('audio');
-audioCancel.setAttribute('src', 'assets/cancel.mp3');
-
-
+const audioClick = document.createElement("audio");
+audioClick.setAttribute("src", "assets/cursor-click.mp3");
+const audioCross = document.createElement("audio");
+audioCross.setAttribute("src", "assets/cross.mp3");
+const audioCongratulation = document.createElement("audio");
+audioCongratulation.setAttribute("src", "assets/congratulation.mp3");
+const audioCancel = document.createElement("audio");
+audioCancel.setAttribute("src", "assets/cancel.mp3");
 
 const buttons = document.createElement("div");
 buttons.classList.add("buttons");
@@ -135,6 +133,25 @@ const contactFooter = document.createElement("h3");
 contactFooter.textContent = "Aksanabond";
 const yearFooter = document.createElement("span");
 yearFooter.textContent = "2025";
+// modal win
+const modalWinWrapper = document.createElement('div');
+modalWinWrapper.classList.add('modal-wrapper');
+const modalWin = document.createElement('div');
+modalWin.classList.add('modal');
+const modalcross = document.createElement('div');
+modalcross.classList.add('modalcross');
+const modalTitle = document.createElement('h2');
+modalTitle.textContent = "Great!"
+modalTitle.classList.add('modal-title');
+const modalText = document.createElement('span');
+modalText.textContent = "You have solved the nonogram in ";
+modalText.classList.add('modal-title__text');
+const modalTextSeconds = document.createElement('span');
+modalTextSeconds.textContent = '0';
+modalTextSeconds.classList.add('modal-title__number');
+const modalTextEnd = document.createElement('span');
+modalTextEnd.textContent = ' seconds';
+modalTextEnd.classList.add('modal-title__text');
 
 // add elements in HTML
 document.body.prepend(footer);
@@ -161,6 +178,13 @@ buttonTemplates.append(buttonTemplate5);
 
 main.append(time);
 main.append(gridAll);
+main.append(modalWinWrapper);
+modalWinWrapper.append(modalWin);
+modalWin.append(modalcross);
+modalWin.append(modalTitle);
+modalTitle.append(modalText);
+modalTitle.append(modalTextSeconds);
+modalTitle.append(modalTextEnd);
 gridAll.append(gridBetweenClues);
 gridAll.append(gridTopClues);
 
@@ -239,17 +263,22 @@ gridAll.append(gameField);
 footer.append(contactFooter);
 contactFooter.append(yearFooter);
 function gameGrid() {
-  for (let i = 0; i < 25; i++) {
-    const cell = document.createElement("div");
-    cell.classList.add("cell");
-    gameField.append(cell);
+  for (let i = 0; i < 5; i++) {
+    for (let k = 0; k < 5; k++) {
+      const cell = document.createElement("div");
+      cell.classList.add("cell");
+      cell.setAttribute("data-i", i);
+      cell.setAttribute("data-k", k);
+      gameField.append(cell);
+    }
   }
 }
 gameGrid();
 
 // choose templates
+let template = 'fan';
 buttonTemplates.addEventListener("click", (event) => {
-  let template = event.target.textContent;
+  template = event.target.textContent;
   leftClues = getLeftClues(easyLevelObject[template]);
   topClues = getTopClues(easyLevelObject[template]);
   createcluesLeft();
@@ -257,42 +286,86 @@ buttonTemplates.addEventListener("click", (event) => {
 });
 
 //
-let startGame = '';
-let timerInterval = '';
-let interval = '';
-gameField.addEventListener('click', (event) => {
-    if(!startGame) {
-        startGame = new Date();
-        interval = setInterval(updateTimer, 10);
-    }
+let matrix = [
+  [0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0],
+];
+let startGame = "";
+let timerInterval = "";
+let interval = "";
+gameField.addEventListener("click", (event) => {
+  if (!startGame) {
+    startGame = new Date();
+    interval = setInterval(updateTimer, 10);
+  }
 
-   playAudio(audioClick);
-    event.target.classList.remove('cross');
-    event.target.classList.toggle('paint')
-})
-gameField.addEventListener('contextmenu', (event) => {
-    event.preventDefault();
-    playAudio(audioCross);
-    event.target.classList.remove('paint');
-    event.target.classList.toggle('cross');
-})
+  playAudio(audioClick);
+  event.target.classList.remove("cross");
+  event.target.classList.toggle("paint");
+  // check matrix
+  if (event.target.classList.contains("paint")) {
+    let i = event.target.getAttribute("data-i");
+    let k = event.target.getAttribute("data-k");
+    matrix[i][k] = 1;
+  }else {
+    let i = event.target.getAttribute("data-i");
+    let k = event.target.getAttribute("data-k");
+    matrix[i][k] = 0;
+  }
+  console.log(template);
+  checkMatrix(template);
+});
+gameField.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+  playAudio(audioCross);
+  event.target.classList.remove("paint");
+  event.target.classList.toggle("cross");
+});
 // Timer
-function updateTimer () {
-    let timeNow = new Date();
-    let gameTime = Math.floor((timeNow - startGame)) / 1000;
-    const min = Math.floor(gameTime / 60);
-    const second = Math.floor(gameTime % 60);
-    timerInterval = `${min < 10 ? '0' : ''}${min}:${second < 10 ? '0': ''}${second}`;
-    time.textContent = timerInterval;
+function updateTimer() {
+  let timeNow = new Date();
+  let gameTime = Math.floor(timeNow - startGame) / 1000;
+  const min = Math.floor(gameTime / 60);
+  const second = Math.floor(gameTime % 60);
+  timerInterval = `${min < 10 ? "0" : ""}${min}:${
+    second < 10 ? "0" : ""
+  }${second}`;
+  time.textContent = timerInterval;
 }
 // audio
 function playAudio(audio) {
-    audio.play();
+  audio.play();
 }
-buttonSound.addEventListener('click',() => {
-    const audioAll = document.querySelectorAll('audio');
-    audioAll.forEach(audio => {
-        audio.muted = !audio.muted;
-    })
-    buttonSound.classList.toggle('muted')
-} )
+buttonSound.addEventListener("click", () => {
+  const audioAll = document.querySelectorAll("audio");
+  audioAll.forEach((audio) => {
+    audio.muted = !audio.muted;
+  });
+  buttonSound.classList.toggle("muted");
+});
+// checkMatrix
+function checkMatrix(template) {
+  for (let i = 0; i < matrix.length; i++) {
+    for (let k = 0; k < matrix[i].length; k++) {
+      if (matrix[i][k] !== easyLevelObject[template][i][k]) {
+        return;
+      }
+    }
+  }
+  congratulation();
+}
+function congratulation() {
+  playAudio(audioCongratulation);
+  modalWinWrapper.classList.add('open');
+  modalWin.classList.add('open');
+  document.body.classList.add('open');
+  // modal congratulation
+}
+modalcross.addEventListener('click', () => {
+  modalWinWrapper.classList.remove('open');
+  modalWin.classList.remove('open');
+  document.body.classList.remove('open');
+})
