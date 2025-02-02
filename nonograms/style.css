@@ -8,8 +8,8 @@ body {
  /* background-image: url(assets/pngwing.com\ \(2\).png);
   background-repeat: no-repeat;
   background-position: right; */
-  background: url(assets/background.jpg) no-repeat;
-  background-size: cover;
+  background: url(assets/background1.jpg) no-repeat;
+  background-size:cover;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -233,4 +233,10 @@ body.open {
 }
 .button:active {
   background-color: rgb(212, 212, 48);;
+}
+@media only screen and (max-width: 1150px) {
+  body {
+    background-size: 100% 100%;
+
+  }
 }

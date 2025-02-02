@@ -112,7 +112,7 @@ buttonTemplate5.classList.add("button-template");
 buttonTemplate5.textContent = "camel";
 
 const time = document.createElement("div");
-time.textContent = "XX:XX";
+time.textContent = "00:00";
 time.classList.add("duration");
 // grid
 const gridAll = document.createElement("div");
@@ -286,6 +286,10 @@ buttonTemplates.addEventListener("click", (event) => {
 });
 
 //
+function stopTimer() {
+  clearInterval(interval);
+  startGame = null;
+}
 let matrix = [
   [0, 0, 0, 0, 0],
   [0, 0, 0, 0, 0],
@@ -327,13 +331,15 @@ gameField.addEventListener("contextmenu", (event) => {
 // Timer
 function updateTimer() {
   let timeNow = new Date();
-  let gameTime = Math.floor(timeNow - startGame) / 1000;
+  let gameTime = Math.floor((timeNow - startGame) /1000)
   const min = Math.floor(gameTime / 60);
   const second = Math.floor(gameTime % 60);
   timerInterval = `${min < 10 ? "0" : ""}${min}:${
     second < 10 ? "0" : ""
   }${second}`;
   time.textContent = timerInterval;
+  modalTextSeconds.textContent = gameTime;
+
 }
 // audio
 function playAudio(audio) {
@@ -356,12 +362,14 @@ function checkMatrix(template) {
     }
   }
   congratulation();
+  stopTimer();
 }
 function congratulation() {
   playAudio(audioCongratulation);
   modalWinWrapper.classList.add('open');
   modalWin.classList.add('open');
   document.body.classList.add('open');
+
   // modal congratulation
 }
 modalcross.addEventListener('click', () => {
@@ -369,3 +377,14 @@ modalcross.addEventListener('click', () => {
   modalWin.classList.remove('open');
   document.body.classList.remove('open');
 })
+// reset game
+buttonReset.addEventListener ('click', () => {
+ const cellAll = document.querySelectorAll('.cell');
+ cellAll.forEach((cell) => {
+  cell.classList.remove('paint');
+  cell.classList.remove('cross');
+ })
+ stopTimer();
+ time.textContent = '00:00';
+})
+
