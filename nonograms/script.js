@@ -56,10 +56,9 @@ audioCancel.setAttribute("src", "assets/cancel.mp3");
 const buttons = document.createElement("div");
 buttons.classList.add("buttons");
 
-const buttonStart = document.createElement("button");
-buttonStart.textContent = "Start game";
-buttonStart.classList.add("button");
-buttonStart.classList.add("button-start");
+const buttonTheme = document.createElement("button");
+buttonTheme.classList.add("button");
+buttonTheme.classList.add("button-theme");
 
 const buttonReset = document.createElement("button");
 buttonReset.textContent = "Reset game";
@@ -131,6 +130,7 @@ const footer = document.createElement("footer");
 footer.classList.add("footer");
 const contactFooter = document.createElement("h3");
 contactFooter.textContent = "Aksanabond";
+contactFooter.classList.add('footer__contact');
 const yearFooter = document.createElement("span");
 yearFooter.textContent = "2025";
 // modal win
@@ -162,9 +162,9 @@ main.append(audioCross);
 main.append(audioCancel);
 main.append(audioCongratulation);
 main.append(buttons);
-buttons.append(buttonStart);
-buttons.append(buttonReset);
+buttons.append(buttonTheme);
 buttons.append(buttonSound);
+buttons.append(buttonReset);
 buttons.append(buttonSave);
 buttons.append(buttonContinue);
 main.append(levelsWraper);
@@ -386,5 +386,21 @@ buttonReset.addEventListener ('click', () => {
  })
  stopTimer();
  time.textContent = '00:00';
+})
+//
+buttonTheme.addEventListener('click', () => {
+  buttonTheme.classList.toggle('dark');
+  document.body.classList.toggle('dark-theme');
+  const buttonsAll = document.querySelectorAll('button');
+  buttonsAll.forEach((button) => {
+    button.classList.toggle('darktheme')
+  })
+  const cellAll = document.querySelectorAll('.cell');
+  cellAll.forEach((cell) => {
+    cell.classList.toggle('white-cell')
+  })
+  gridTopClues.classList.toggle('cluesgrey');
+  gridLeftClues.classList.toggle('cluesgrey');
+  gridBetweenClues.classList.toggle('cluesgrey');
 })
 
