@@ -197,10 +197,48 @@ body {
   background-position: center;
   background-repeat: no-repeat;
 }
+/* modal score */
+.score-modal {
+  display: block;
+  position: fixed;
+  opacity: 1 !important;
+  top: 30%;
+  width: 400px;
+  height: 200px;
+  border: 2px solid;
+  border-radius: 5px;
+  background: rgb(230, 239, 212);
+  padding: 10px;
+  box-shadow: 0px 0px 30px rgba(255, 255, 255, 0.5);
+}
+.score-modal__title {
+  font-family: "Playwrite IN", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  text-align: center;
+  margin: 0;
+  color: black;
+}
+th {
+  text-align: center;
+  width: 200px;
+  border-bottom: 1px solid black;
+  font-family: 'Courier New', Courier, monospace;
+  color: black;
+}
+tr {
+  border-bottom: 1px solid black;
+}
+thead {
+  width: 200px;
+  border-bottom: 1px solid black;
+}
 /* modal Win */
 .modal-wrapper {
   display: none;
 }
+
 .modal-wrapper.open {
   display: flex;
   justify-content: center;

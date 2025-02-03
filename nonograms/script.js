@@ -79,6 +79,11 @@ buttonContinue.textContent = "Continue last game";
 buttonContinue.classList.add("button");
 buttonContinue.classList.add("button-continue");
 
+const buttonScore = document.createElement('button');
+buttonScore.classList.add('button');
+buttonScore.classList.add('button-score');
+buttonScore.textContent = 'Score';
+
 const levelsWraper = document.createElement("div");
 levelsWraper.classList.add("levels");
 
@@ -153,6 +158,50 @@ const modalTextEnd = document.createElement('span');
 modalTextEnd.textContent = ' seconds';
 modalTextEnd.classList.add('modal-title__text');
 
+// score
+const scoreWrapper = document.createElement('div');
+scoreWrapper.classList.add('modal-wrapper');
+const scoreModal = document.createElement('div');
+scoreModal.classList.add('score-modal');
+const scoreTitle = document.createElement('h2');
+scoreTitle.classList.add('score-modal__title');
+scoreTitle.textContent = 'Results';
+const buttonCross = document.createElement('div');
+buttonCross.classList.add('modalcross');
+const tableResult = document.createElement('table');
+const tableHead = document.createElement('thead');
+const tableHeadrow = document.createElement('tr');
+const tableHeadcell = document.createElement('th');
+tableHeadcell.textContent = '#';
+const tableHeadImage = document.createElement('th');
+tableHeadImage.textContent = 'Image';
+const tableHeadLevel = document.createElement('th');
+tableHeadLevel.textContent = 'level';
+const tableHeadTime = document.createElement('th');
+tableHeadTime.textContent = 'Time';
+const tableBody = document.createElement('tbody');
+const tableBodyRow = document.createElement('tr');
+tableBodyRow.classList.add('table__body__row');
+const tableBodyIndex = document.createElement('td');
+tableBodyIndex.classList.add('table__body__index');
+const tableBodyImage = document.createElement('td');
+tableBodyImage.classList.add('table__body__image');
+const tableBodyLevel = document.createElement('td');
+tableBodyLevel.classList.add('table__body__level');
+const tableBodyTime = document.createElement('td');
+tableBodyTime.classList.add('table__body__time');
+
+
+
+
+
+
+
+
+
+
+
+
 // add elements in HTML
 document.body.prepend(footer);
 document.body.prepend(main);
@@ -167,6 +216,7 @@ buttons.append(buttonSound);
 buttons.append(buttonReset);
 buttons.append(buttonSave);
 buttons.append(buttonContinue);
+buttons.append(buttonScore);
 main.append(levelsWraper);
 levelsWraper.append(buttonEasy);
 levelsWraper.append(buttonTemplates);
@@ -187,6 +237,29 @@ modalTitle.append(modalTextSeconds);
 modalTitle.append(modalTextEnd);
 gridAll.append(gridBetweenClues);
 gridAll.append(gridTopClues);
+main.append(scoreWrapper);
+scoreWrapper.append(scoreModal);
+scoreModal.append(buttonCross);
+scoreModal.append(scoreTitle);
+scoreModal.append(tableResult);
+tableResult.append(tableHead);
+tableHead.append(tableHeadrow);
+tableHeadrow.append(tableHeadcell);
+tableHeadrow.append(tableHeadImage);
+tableHeadrow.append(tableHeadLevel);
+tableHeadrow.append(tableHeadTime);
+tableResult.append(tableBody);
+tableBody.append(tableBodyRow);
+tableBodyRow.append(tableBodyIndex);
+tableBodyRow.append(tableBodyImage);
+tableBodyRow.append(tableBodyLevel);
+tableBodyRow.append(tableBodyTime);
+
+
+
+
+
+
 
 // Clues
 let leftClues = [];
@@ -403,4 +476,12 @@ buttonTheme.addEventListener('click', () => {
   gridLeftClues.classList.toggle('cluesgrey');
   gridBetweenClues.classList.toggle('cluesgrey');
 })
-
+// score
+buttonScore.addEventListener('click', () => {
+  scoreWrapper.classList.toggle('open');
+  tableResult.classList.toggle('open');
+})
+buttonCross.addEventListener('click', ()=> {
+  scoreWrapper.classList.remove('open');
+  tableResult.classList.remove('open');
+})
