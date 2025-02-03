@@ -50,7 +50,7 @@ body {
   text-align: center;
 }
 .grid {
-  width: 306px;
+  width: 307px;
   height: 306px;
   display: flex;
   flex-wrap: wrap;
@@ -59,10 +59,10 @@ body {
   margin: 0 auto;
 }
 .game-field {
-  width: 242px;
+  width: 243px;
   height: 242px;
-  border-top: 2px solid black;
-  border-left: 2px solid black;
+  border-top: 3px solid black;
+  border-left: 3px solid black;
   display: flex;
   flex-wrap: wrap;
   gap: 0;
@@ -73,7 +73,7 @@ body {
   background-color: rgb(208, 240, 240);
 }
 .top-clues {
-  width: 242px;
+  width: 243px;
   height: 60px;
   border-left: 3px solid black;
   background-color: rgb(208, 240, 240);
@@ -204,7 +204,7 @@ body {
   opacity: 1 !important;
   top: 30%;
   width: 400px;
-  height: 200px;
+  height: 300px;
   border: 2px solid;
   border-radius: 5px;
   background: rgb(230, 239, 212);
@@ -229,6 +229,7 @@ th {
 }
 tr {
   border-bottom: 1px solid black;
+  color: black;
 }
 thead {
   width: 200px;
@@ -313,4 +314,9 @@ body.open {
 .footer__contact {
   height: 40px;
   margin: 0;
+}
+.template_choose {
+  margin: 0 auto;
+  padding: 10px;
+  text-align: center;
 }

@@ -36,6 +36,8 @@ const easyLevelObject = {
     [0, 0, 1, 0, 0],
   ],
 };
+let results = JSON.parse(localStorage.getItem("result") || "[]");
+localStorage.setItem("result", JSON.stringify(results));
 //
 // create Html
 const main = document.createElement("main");
@@ -79,10 +81,10 @@ buttonContinue.textContent = "Continue last game";
 buttonContinue.classList.add("button");
 buttonContinue.classList.add("button-continue");
 
-const buttonScore = document.createElement('button');
-buttonScore.classList.add('button');
-buttonScore.classList.add('button-score');
-buttonScore.textContent = 'Score';
+const buttonScore = document.createElement("button");
+buttonScore.classList.add("button");
+buttonScore.classList.add("button-score");
+buttonScore.textContent = "Score";
 
 const levelsWraper = document.createElement("div");
 levelsWraper.classList.add("levels");
@@ -135,72 +137,65 @@ const footer = document.createElement("footer");
 footer.classList.add("footer");
 const contactFooter = document.createElement("h3");
 contactFooter.textContent = "Aksanabond";
-contactFooter.classList.add('footer__contact');
+contactFooter.classList.add("footer__contact");
 const yearFooter = document.createElement("span");
 yearFooter.textContent = "2025";
 // modal win
-const modalWinWrapper = document.createElement('div');
-modalWinWrapper.classList.add('modal-wrapper');
-const modalWin = document.createElement('div');
-modalWin.classList.add('modal');
-const modalcross = document.createElement('div');
-modalcross.classList.add('modalcross');
-const modalTitle = document.createElement('h2');
-modalTitle.textContent = "Great!"
-modalTitle.classList.add('modal-title');
-const modalText = document.createElement('span');
+const modalWinWrapper = document.createElement("div");
+modalWinWrapper.classList.add("modal-wrapper");
+const modalWin = document.createElement("div");
+modalWin.classList.add("modal");
+const modalcross = document.createElement("div");
+modalcross.classList.add("modalcross");
+const modalTitle = document.createElement("h2");
+modalTitle.textContent = "Great!";
+modalTitle.classList.add("modal-title");
+const modalText = document.createElement("span");
 modalText.textContent = "You have solved the nonogram in ";
-modalText.classList.add('modal-title__text');
-const modalTextSeconds = document.createElement('span');
-modalTextSeconds.textContent = '0';
-modalTextSeconds.classList.add('modal-title__number');
-const modalTextEnd = document.createElement('span');
-modalTextEnd.textContent = ' seconds';
-modalTextEnd.classList.add('modal-title__text');
+modalText.classList.add("modal-title__text");
+const modalTextSeconds = document.createElement("span");
+modalTextSeconds.textContent = "0";
+modalTextSeconds.classList.add("modal-title__number");
+const modalTextEnd = document.createElement("span");
+modalTextEnd.textContent = " seconds";
+modalTextEnd.classList.add("modal-title__text");
 
 // score
-const scoreWrapper = document.createElement('div');
-scoreWrapper.classList.add('modal-wrapper');
-const scoreModal = document.createElement('div');
-scoreModal.classList.add('score-modal');
-const scoreTitle = document.createElement('h2');
-scoreTitle.classList.add('score-modal__title');
-scoreTitle.textContent = 'Results';
-const buttonCross = document.createElement('div');
-buttonCross.classList.add('modalcross');
-const tableResult = document.createElement('table');
-const tableHead = document.createElement('thead');
-const tableHeadrow = document.createElement('tr');
-const tableHeadcell = document.createElement('th');
-tableHeadcell.textContent = '#';
-const tableHeadImage = document.createElement('th');
-tableHeadImage.textContent = 'Image';
-const tableHeadLevel = document.createElement('th');
-tableHeadLevel.textContent = 'level';
-const tableHeadTime = document.createElement('th');
-tableHeadTime.textContent = 'Time';
-const tableBody = document.createElement('tbody');
-const tableBodyRow = document.createElement('tr');
-tableBodyRow.classList.add('table__body__row');
-const tableBodyIndex = document.createElement('td');
-tableBodyIndex.classList.add('table__body__index');
-const tableBodyImage = document.createElement('td');
-tableBodyImage.classList.add('table__body__image');
-const tableBodyLevel = document.createElement('td');
-tableBodyLevel.classList.add('table__body__level');
-const tableBodyTime = document.createElement('td');
-tableBodyTime.classList.add('table__body__time');
+const scoreWrapper = document.createElement("div");
+scoreWrapper.classList.add("modal-wrapper");
+const scoreModal = document.createElement("div");
+scoreModal.classList.add("score-modal");
+const scoreTitle = document.createElement("h2");
+scoreTitle.classList.add("score-modal__title");
+scoreTitle.textContent = "Results";
+const buttonCross = document.createElement("div");
+buttonCross.classList.add("modalcross");
+const tableResult = document.createElement("table");
+const tableHead = document.createElement("thead");
+const tableHeadrow = document.createElement("tr");
+const tableHeadcell = document.createElement("th");
+tableHeadcell.textContent = "#";
+const tableHeadImage = document.createElement("th");
+tableHeadImage.textContent = "Image";
+const tableHeadLevel = document.createElement("th");
+tableHeadLevel.textContent = "level";
+const tableHeadTime = document.createElement("th");
+tableHeadTime.textContent = "Time";
+const tableBody = document.createElement("tbody");
+const tableBodyRow = document.createElement("tr");
+tableBodyRow.classList.add("table__body__row");
+const tableBodyIndex = document.createElement("td");
+tableBodyIndex.classList.add("table__body__index");
+const tableBodyImage = document.createElement("td");
+tableBodyImage.classList.add("table__body__image");
+const tableBodyLevel = document.createElement("td");
+tableBodyLevel.classList.add("table__body__level");
+const tableBodyTime = document.createElement("td");
+tableBodyTime.classList.add("table__body__time");
 
-
-
-
-
-
-
-
-
-
-
+const picture = document.createElement("h2");
+picture.classList.add("template_choose");
+picture.textContent = "fan";
 
 // add elements in HTML
 document.body.prepend(footer);
@@ -228,6 +223,7 @@ buttonTemplates.append(buttonTemplate5);
 
 main.append(time);
 main.append(gridAll);
+main.append(picture);
 main.append(modalWinWrapper);
 modalWinWrapper.append(modalWin);
 modalWin.append(modalcross);
@@ -254,12 +250,6 @@ tableBodyRow.append(tableBodyIndex);
 tableBodyRow.append(tableBodyImage);
 tableBodyRow.append(tableBodyLevel);
 tableBodyRow.append(tableBodyTime);
-
-
-
-
-
-
 
 // Clues
 let leftClues = [];
@@ -349,13 +339,23 @@ function gameGrid() {
 gameGrid();
 
 // choose templates
-let template = 'fan';
+let template = "fan";
+let endGame = false;
 buttonTemplates.addEventListener("click", (event) => {
+  endGame = false;
   template = event.target.textContent;
+  picture.textContent = template;
   leftClues = getLeftClues(easyLevelObject[template]);
   topClues = getTopClues(easyLevelObject[template]);
   createcluesLeft();
   createcluesTop();
+  const cellAll = document.querySelectorAll(".cell");
+  cellAll.forEach((cel) => {
+    cel.classList.remove("paint");
+    cel.classList.remove("cross");
+  });
+  stopTimer();
+  time.textContent = "00:00";
 });
 
 //
@@ -374,6 +374,9 @@ let startGame = "";
 let timerInterval = "";
 let interval = "";
 gameField.addEventListener("click", (event) => {
+  if (endGame) {
+    return;
+  }
   if (!startGame) {
     startGame = new Date();
     interval = setInterval(updateTimer, 10);
@@ -387,7 +390,7 @@ gameField.addEventListener("click", (event) => {
     let i = event.target.getAttribute("data-i");
     let k = event.target.getAttribute("data-k");
     matrix[i][k] = 1;
-  }else {
+  } else {
     let i = event.target.getAttribute("data-i");
     let k = event.target.getAttribute("data-k");
     matrix[i][k] = 0;
@@ -396,23 +399,37 @@ gameField.addEventListener("click", (event) => {
   checkMatrix(template);
 });
 gameField.addEventListener("contextmenu", (event) => {
+  if (endGame) {
+    return;
+  }
   event.preventDefault();
   playAudio(audioCross);
   event.target.classList.remove("paint");
   event.target.classList.toggle("cross");
+
+  if (event.target.classList.contains("cross")) {
+    let i = event.target.getAttribute("data-i");
+    let k = event.target.getAttribute("data-k");
+    matrix[i][k] = -1;
+  } else {
+    let i = event.target.getAttribute("data-i");
+    let k = event.target.getAttribute("data-k");
+    matrix[i][k] = 0;
+  }
 });
 // Timer
 function updateTimer() {
+  if (!startGame) return;
   let timeNow = new Date();
-  let gameTime = Math.floor((timeNow - startGame) /1000)
+  let gameTime = Math.floor((timeNow - startGame) / 1000);
   const min = Math.floor(gameTime / 60);
   const second = Math.floor(gameTime % 60);
   timerInterval = `${min < 10 ? "0" : ""}${min}:${
     second < 10 ? "0" : ""
   }${second}`;
   time.textContent = timerInterval;
-  modalTextSeconds.textContent = gameTime;
 
+  modalTextSeconds.textContent = gameTime;
 }
 // audio
 function playAudio(audio) {
@@ -429,59 +446,145 @@ buttonSound.addEventListener("click", () => {
 function checkMatrix(template) {
   for (let i = 0; i < matrix.length; i++) {
     for (let k = 0; k < matrix[i].length; k++) {
-      if (matrix[i][k] !== easyLevelObject[template][i][k]) {
+      const value = matrix[i][k] === -1 ? 0 : matrix[i][k];
+      if (value !== easyLevelObject[template][i][k]) {
         return;
       }
     }
   }
   congratulation();
   stopTimer();
+  const newScore = {
+    image: template,
+    level: "easy",
+    time: time.textContent,
+  };
+  results.push(newScore);
+  results = results.sort((a, b) => a.time - b.time).slice(0, 5);
+  localStorage.setItem("result", JSON.stringify(results));
+  endGame = true;
 }
 function congratulation() {
   playAudio(audioCongratulation);
-  modalWinWrapper.classList.add('open');
-  modalWin.classList.add('open');
-  document.body.classList.add('open');
+  modalWinWrapper.classList.add("open");
+  modalWin.classList.add("open");
+  document.body.classList.add("open");
 
   // modal congratulation
 }
-modalcross.addEventListener('click', () => {
-  modalWinWrapper.classList.remove('open');
-  modalWin.classList.remove('open');
-  document.body.classList.remove('open');
-})
+modalcross.addEventListener("click", () => {
+  modalWinWrapper.classList.remove("open");
+  modalWin.classList.remove("open");
+  document.body.classList.remove("open");
+});
 // reset game
-buttonReset.addEventListener ('click', () => {
- const cellAll = document.querySelectorAll('.cell');
- cellAll.forEach((cell) => {
-  cell.classList.remove('paint');
-  cell.classList.remove('cross');
- })
- stopTimer();
- time.textContent = '00:00';
-})
-//
-buttonTheme.addEventListener('click', () => {
-  buttonTheme.classList.toggle('dark');
-  document.body.classList.toggle('dark-theme');
-  const buttonsAll = document.querySelectorAll('button');
-  buttonsAll.forEach((button) => {
-    button.classList.toggle('darktheme')
-  })
-  const cellAll = document.querySelectorAll('.cell');
+buttonReset.addEventListener("click", () => {
+  const cellAll = document.querySelectorAll(".cell");
   cellAll.forEach((cell) => {
-    cell.classList.toggle('white-cell')
-  })
-  gridTopClues.classList.toggle('cluesgrey');
-  gridLeftClues.classList.toggle('cluesgrey');
-  gridBetweenClues.classList.toggle('cluesgrey');
-})
+    cell.classList.remove("paint");
+    cell.classList.remove("cross");
+  });
+  stopTimer();
+  time.textContent = "00:00";
+});
+//
+buttonTheme.addEventListener("click", () => {
+  buttonTheme.classList.toggle("dark");
+  document.body.classList.toggle("dark-theme");
+  const buttonsAll = document.querySelectorAll("button");
+  buttonsAll.forEach((button) => {
+    button.classList.toggle("darktheme");
+  });
+  const cellAll = document.querySelectorAll(".cell");
+  cellAll.forEach((cell) => {
+    cell.classList.toggle("white-cell");
+  });
+  gridTopClues.classList.toggle("cluesgrey");
+  gridLeftClues.classList.toggle("cluesgrey");
+  gridBetweenClues.classList.toggle("cluesgrey");
+});
 // score
-buttonScore.addEventListener('click', () => {
-  scoreWrapper.classList.toggle('open');
-  tableResult.classList.toggle('open');
-})
-buttonCross.addEventListener('click', ()=> {
-  scoreWrapper.classList.remove('open');
-  tableResult.classList.remove('open');
-})
+buttonScore.addEventListener("click", () => {
+  scoreWrapper.classList.toggle("open");
+  tableResult.classList.toggle("open");
+  Score();
+});
+buttonCross.addEventListener("click", () => {
+  scoreWrapper.classList.remove("open");
+  tableResult.classList.remove("open");
+});
+// Score
+function Score() {
+  while (tableBody.childElementCount > 1) {
+    tableBody.removeChild(tableBody.childNodes[1]);
+  }
+  for (let i = 0; i < results.length - 1; i++) {
+    tableBody.innerHTML += tableBodyRow.outerHTML;
+  }
+  const gameIndex = document.querySelectorAll(".table__body__index");
+  gameIndex.forEach((element, index) => {
+    element.innerHTML = index + 1;
+  });
+  const imageResult = document.querySelectorAll(".table__body__image");
+  imageResult.forEach((element, index) => {
+    element.innerHTML = results[index].image;
+  });
+  const LevelResult = document.querySelectorAll(".table__body__level");
+  LevelResult.forEach((element, index) => {
+    element.innerHTML = results[index].level;
+  });
+  const timeResult = document.querySelectorAll(".table__body__time");
+  timeResult.forEach((element, index) => {
+    element.innerHTML = results[index].time;
+  });
+}
+// save Game
+buttonSave.addEventListener("click", () => {
+  let timeNow = new Date();
+  let gameTime = timeNow - startGame;
+  const gameSave = {
+    matrix: matrix,
+    template: template,
+    gameTime: gameTime,
+  };
+  const json = JSON.stringify(gameSave);
+  localStorage.setItem("save", json);
+});
+buttonContinue.addEventListener("click", () => {
+  const json = localStorage.getItem("save");
+  if (!json) {
+    return;
+  }
+  const gameSave = JSON.parse(json);
+  endGame = false;
+  template = gameSave.template;
+  matrix = gameSave.matrix;
+  console.log(new Date());
+  console.log(new Date().getTime());
+  const currentDate = new Date();
+  currentDate.setMilliseconds(
+    currentDate.getMilliseconds() - gameSave.gameTime
+  );
+  startGame = currentDate;
+  picture.textContent = template;
+  leftClues = getLeftClues(easyLevelObject[template]);
+  topClues = getTopClues(easyLevelObject[template]);
+  createcluesLeft();
+  createcluesTop();
+  const cellAll = document.querySelectorAll(".cell");
+  cellAll.forEach((cel) => {
+    const i = cel.getAttribute("data-i");
+    const k = cel.getAttribute("data-k");
+    cel.classList.remove("paint");
+    cel.classList.remove("cross");
+    if (matrix[i][k] == 1) {
+      cel.classList.add("paint");
+    }
+    if (matrix[i][k] == -1) {
+      cel.classList.add("cross");
+    }
+  });
+  time.textContent = "00:00";
+  clearInterval(interval);
+  interval = setInterval(updateTimer, 10);
+});
