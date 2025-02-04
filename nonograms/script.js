@@ -197,6 +197,19 @@ const picture = document.createElement("h2");
 picture.classList.add("template_choose");
 picture.textContent = "fan";
 
+const solutionRandomWrapper = document.createElement("div");
+solutionRandomWrapper.classList.add("wrapper-solution-random");
+
+const buttonSolution = document.createElement("button");
+buttonSolution.classList.add("button");
+buttonSolution.classList.add("button-solution");
+buttonSolution.textContent = "Solution";
+
+const buttonRandom = document.createElement("button");
+buttonRandom.classList.add("button");
+buttonRandom.classList.add("button-random");
+buttonRandom.textContent = "Random Game";
+
 // add elements in HTML
 document.body.prepend(footer);
 document.body.prepend(main);
@@ -224,6 +237,9 @@ buttonTemplates.append(buttonTemplate5);
 main.append(time);
 main.append(gridAll);
 main.append(picture);
+main.append(solutionRandomWrapper);
+solutionRandomWrapper.append(buttonRandom);
+solutionRandomWrapper.append(buttonSolution);
 main.append(modalWinWrapper);
 modalWinWrapper.append(modalWin);
 modalWin.append(modalcross);
@@ -540,6 +556,7 @@ function Score() {
 }
 // save Game
 buttonSave.addEventListener("click", () => {
+  if (endGame) return;
   let timeNow = new Date();
   let gameTime = timeNow - startGame;
   const gameSave = {
@@ -587,4 +604,35 @@ buttonContinue.addEventListener("click", () => {
   time.textContent = "00:00";
   clearInterval(interval);
   interval = setInterval(updateTimer, 10);
+});
+buttonSolution.addEventListener("click", () => {
+  const cellAll = document.querySelectorAll(".cell");
+  cellAll.forEach((cel) => {
+    const i = cel.getAttribute("data-i");
+    const k = cel.getAttribute("data-k");
+    cel.classList.remove("paint");
+    cel.classList.remove("cross");
+    if (easyLevelObject[template][i][k] == 1) {
+      cel.classList.add("paint");
+    }
+  });
+  stopTimer();
+  endGame = true;
+});
+buttonRandom.addEventListener("click", () => {
+  endGame = false;
+  const randomIndex = Math.floor(Math.random() * 5);
+  template = Object.keys(easyLevelObject)[randomIndex];
+  picture.textContent = template;
+  leftClues = getLeftClues(easyLevelObject[template]);
+  topClues = getTopClues(easyLevelObject[template]);
+  createcluesLeft();
+  createcluesTop();
+  const cellAll = document.querySelectorAll(".cell");
+  cellAll.forEach((cel) => {
+    cel.classList.remove("paint");
+    cel.classList.remove("cross");
+  });
+  stopTimer();
+  time.textContent = "00:00";
 });

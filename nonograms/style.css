@@ -320,3 +320,9 @@ body.open {
   padding: 10px;
   text-align: center;
 }
+.wrapper-solution-random {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding-bottom: 10px;
+}
