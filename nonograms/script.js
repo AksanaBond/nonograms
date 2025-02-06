@@ -372,6 +372,14 @@ buttonTemplates.addEventListener("click", (event) => {
   });
   stopTimer();
   time.textContent = "00:00";
+  matrix = [
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+  ];
+  console.log(matrix);
 });
 
 //
@@ -470,15 +478,17 @@ function checkMatrix(template) {
   }
   congratulation();
   stopTimer();
+  endGame = true;
   const newScore = {
     image: template,
     level: "easy",
     time: time.textContent,
   };
   results.push(newScore);
-  results = results.sort((a, b) => a.time - b.time).slice(0, 5);
+  results = results.sort((a, b) => a.time.LocaleCompare(b.time));
+  results = results.slice(0, 5);
   localStorage.setItem("result", JSON.stringify(results));
-  endGame = true;
+
 }
 function congratulation() {
   playAudio(audioCongratulation);
