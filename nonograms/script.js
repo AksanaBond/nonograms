@@ -55,6 +55,7 @@ audioCongratulation.setAttribute("src", "assets/congratulation.mp3");
 const audioCancel = document.createElement("audio");
 audioCancel.setAttribute("src", "assets/cancel.mp3");
 
+
 const buttons = document.createElement("div");
 buttons.classList.add("buttons");
 
@@ -406,15 +407,17 @@ gameField.addEventListener("click", (event) => {
     interval = setInterval(updateTimer, 10);
   }
 
-  playAudio(audioClick);
+
   event.target.classList.remove("cross");
   event.target.classList.toggle("paint");
   // check matrix
   if (event.target.classList.contains("paint")) {
+    playAudio(audioClick);
     let i = event.target.getAttribute("data-i");
     let k = event.target.getAttribute("data-k");
     matrix[i][k] = 1;
   } else {
+    playAudio(audioCancel);
     let i = event.target.getAttribute("data-i");
     let k = event.target.getAttribute("data-k");
     matrix[i][k] = 0;
@@ -426,16 +429,22 @@ gameField.addEventListener("contextmenu", (event) => {
   if (endGame) {
     return;
   }
+  if (!startGame) {
+    startGame = new Date();
+    interval = setInterval(updateTimer, 10);
+  }
   event.preventDefault();
-  playAudio(audioCross);
+
   event.target.classList.remove("paint");
   event.target.classList.toggle("cross");
 
   if (event.target.classList.contains("cross")) {
+    playAudio(audioCross);
     let i = event.target.getAttribute("data-i");
     let k = event.target.getAttribute("data-k");
     matrix[i][k] = -1;
   } else {
+    playAudio(audioCancel);
     let i = event.target.getAttribute("data-i");
     let k = event.target.getAttribute("data-k");
     matrix[i][k] = 0;
@@ -485,7 +494,7 @@ function checkMatrix(template) {
     time: time.textContent,
   };
   results.push(newScore);
-  results = results.sort((a, b) => a.time.LocaleCompare(b.time));
+  results = results.sort((a, b) => a.time?.localeCompare(b.time));
   results = results.slice(0, 5);
   localStorage.setItem("result", JSON.stringify(results));
 
@@ -510,6 +519,7 @@ buttonReset.addEventListener("click", () => {
     cell.classList.remove("paint");
     cell.classList.remove("cross");
   });
+  endGame = false;
   stopTimer();
   time.textContent = "00:00";
   matrix = [
