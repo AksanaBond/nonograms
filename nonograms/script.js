@@ -512,6 +512,13 @@ buttonReset.addEventListener("click", () => {
   });
   stopTimer();
   time.textContent = "00:00";
+  matrix = [
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0],
+  ];
 });
 //
 buttonTheme.addEventListener("click", () => {
